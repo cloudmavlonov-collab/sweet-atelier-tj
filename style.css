@@ -4,3 +4,15 @@
 .hero{overflow:hidden}input,select,textarea{width:100%;min-width:0}form label{min-width:0}@media(max-width:650px){.order,form,.modal form{grid-template-columns:minmax(0,1fr)}.order>*{min-width:0}}
 .product-card{transition:transform .2s ease-out;transform-style:preserve-3d}.product-card:hover{filter:drop-shadow(0 16px 22px #4a332426)}
 #info{scroll-margin-top:70px}#info-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:28px 0 0}#info-list div{background:var(--paper);border:1px solid var(--line);padding:20px}#info-list dt{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--rose);font-weight:700}#info-list dd{margin:8px 0 0;font:18px var(--serif)}
+
+/* Тугмаҳои премиум */
+.btn{position:relative;overflow:hidden;isolation:isolate;min-height:48px;padding:15px 28px;border-radius:999px;background:linear-gradient(135deg,#4a3831,#241c19);color:#fff8f2;font-weight:600;letter-spacing:.02em;box-shadow:inset 0 1px 0 #ffffff33,0 0 0 1px #c99a7a66,0 10px 24px #33231e2e}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#f3cdb866 50%,transparent 70%);transform:translateX(-110%);transition:transform .7s}
+.btn:hover::after,.btn:active::after{transform:translateX(110%)}
+.btn:active,.filters button:active,.add:active,.actions button:active{scale:.96}
+.btn:focus-visible,.filters button:focus-visible,.add:focus-visible,.actions button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.filters button{min-height:40px;padding:9px 20px;background:#fffaf6b3;transition:.25s}
+.filters button.active,.filters button:hover{background:linear-gradient(135deg,#c78b80,#a4645d);border-color:transparent;color:#fff;box-shadow:0 8px 18px #b9756d40}
+.add{width:44px;height:44px;background:#fffaf6e6;backdrop-filter:blur(8px);border:1px solid #c99a7a66;transition:.25s}
+.add:hover{background:linear-gradient(135deg,#c78b80,#a4645d);color:#fff}
+.actions button:nth-child(2){background:#fffaf6;box-shadow:0 6px 16px #33231e14}
