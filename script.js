@@ -1,12 +1,5 @@
-const WA="992101333337";
-const products=[
-{id:1,name:"Ванилии нозук",desc:"Креми сабук · ванили табиӣ",price:180,cat:"classic",tag:"ПУРФУРӮШ",img:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=850&q=85"},
-{id:2,name:"Тарбузи тобистона",desc:"Қаймоқ · меваҳои тару тоза",price:220,cat:"berry",tag:"",img:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=850&q=85"},
-{id:3,name:"Розаи шоҳона",desc:"Креми панирӣ · ороиши дастӣ",price:290,cat:"special",tag:"ПРЕМИУМ",img:"https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=850&q=85"},
-{id:4,name:"Шоколади орзу",desc:"Шоколади сиёҳ · ганаш",price:240,cat:"chocolate",tag:"",img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=850&q=85"},
-{id:5,name:"Писта ва малина",desc:"Пистаи хушбӯй · малина",price:260,cat:"berry",tag:"",img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=850&q=85"},
-{id:6,name:"Ҷашни махсус",desc:"Тарҳи инфиродӣ · 2 қабат",price:350,cat:"special",tag:"ФАРМОИШӢ",img:"https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=850&q=85"}];
-let cart=JSON.parse(localStorage.getItem("sweetAtelierTJCart")||"[]"),filter="all",query="";const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("en-US")+" сомонӣ";
+const WA=CONFIG.whatsapp,products=CONFIG.products;
+let cart=JSON.parse(localStorage.getItem("sweetAtelierTJCart")||"[]").filter(i=>products.some(p=>p.id===i.id)),filter="all",query="";const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("en-US")+" "+CONFIG.currency;
 function save(){localStorage.setItem("sweetAtelierTJCart",JSON.stringify(cart));renderCart()}
 function renderProducts(){let a=products.filter(p=>(filter==="all"||p.cat===filter)&&(`${p.name} ${p.desc}`).toLowerCase().includes(query.toLowerCase()));if($('#sort').value==='low')a.sort((x,y)=>x.price-y.price);if($('#sort').value==='high')a.sort((x,y)=>y.price-x.price);$('#products').innerHTML=a.map(p=>`<article class="product-card"><div class="product-image">${p.tag?`<span class="tag">${p.tag}</span>`:''}<img loading="lazy" src="${p.img}" alt="${p.name}"><button class="add" data-add="${p.id}" aria-label="Илова ба сабад">+</button></div><div class="product-info"><div><h3>${p.name}</h3><p>${p.desc}</p></div><span class="price">${fmt(p.price)}</span></div></article>`).join('');$('#empty').hidden=!!a.length;document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{let x=cart.find(i=>i.id===+b.dataset.add);x?x.qty++:cart.push({id:+b.dataset.add,qty:1});save();toast('Ба сабад илова шуд ✓')})}
 function renderCart(){let count=cart.reduce((n,x)=>n+x.qty,0),sum=cart.reduce((n,x)=>n+products.find(p=>p.id===x.id).price*x.qty,0);$('#cart-count').textContent=count;$('#total').textContent=fmt(sum);$('#cart-items').innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="cart-row"><img src="${p.img}" alt="${p.name}"><div><h4>${p.name}</h4><small>${fmt(p.price)} / адад</small><div class="qty"><button data-qty="${p.id}" data-step="-1">−</button>${x.qty}<button data-qty="${p.id}" data-step="1">+</button><button class="remove" data-remove="${p.id}">Ҳазф</button></div></div><strong>${fmt(p.price*x.qty)}</strong></div>`}).join(''):'<div class="cart-empty">Сабади шумо ҳоло холӣ аст.<br><br>Як ширинии дӯстдошта интихоб кунед ♡</div>';document.querySelectorAll('[data-qty]').forEach(b=>b.onclick=()=>{let x=cart.find(i=>i.id===+b.dataset.qty);x.qty+=+b.dataset.step;if(x.qty<1)cart=cart.filter(i=>i.id!==x.id);save()});document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{cart=cart.filter(i=>i.id!==+b.dataset.remove);save()})}
@@ -29,3 +22,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   box.addEventListener('pointermove',e=>{const c=e.target.closest('.product-card');if(c!==card)reset();if(!c)return;card=c;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
   ['pointerleave','pointerup','pointercancel'].forEach(t=>box.addEventListener(t,reset));
 }
+
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.href=`https://wa.me/${WA}`);
+document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href='tel:'+CONFIG.phone.replace(/[^\d+]/g,'');a.textContent=CONFIG.phone});
+$('.contact small').textContent=`${CONFIG.city} · ${CONFIG.hours}`;
