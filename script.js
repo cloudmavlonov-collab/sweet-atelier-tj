@@ -26,3 +26,12 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.href=`https://wa.me/${WA}`);
 document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href='tel:'+CONFIG.phone.replace(/[^\d+]/g,'');a.textContent=CONFIG.phone});
 $('.contact small').textContent=`${CONFIG.city} · ${CONFIG.hours}`;
+
+$('#info-list').innerHTML=[
+  ['Телефон',CONFIG.phone],
+  ['Суроға',CONFIG.city],
+  ['Вақти кор',CONFIG.hours],
+  ['Фармоиш','Тавассути WhatsApp'],
+  ['Расонидан','Нарх ҳангоми тасдиқи фармоиш муайян мешавад'],
+  ['Нарх',`аз ${fmt(Math.min(...products.map(p=>p.price)))}`]
+].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');

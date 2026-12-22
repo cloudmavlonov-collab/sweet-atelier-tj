@@ -3,3 +3,4 @@
 @media(max-width:650px){input,select,textarea{font-size:16px}.topline{font-size:11px}header{padding:0 4%}.brand{font-size:11px;letter-spacing:.08em}.brand small{display:none}.hero h1{font-size:clamp(40px,13vw,53px)}}
 .hero{overflow:hidden}input,select,textarea{width:100%;min-width:0}form label{min-width:0}@media(max-width:650px){.order,form,.modal form{grid-template-columns:minmax(0,1fr)}.order>*{min-width:0}}
 .product-card{transition:transform .2s ease-out;transform-style:preserve-3d}.product-card:hover{filter:drop-shadow(0 16px 22px #4a332426)}
+#info{scroll-margin-top:70px}#info-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:28px 0 0}#info-list div{background:var(--paper);border:1px solid var(--line);padding:20px}#info-list dt{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--rose);font-weight:700}#info-list dd{margin:8px 0 0;font:18px var(--serif)}
