@@ -2,3 +2,4 @@
 
 @media(max-width:650px){input,select,textarea{font-size:16px}.topline{font-size:11px}header{padding:0 4%}.brand{font-size:11px;letter-spacing:.08em}.brand small{display:none}.hero h1{font-size:clamp(40px,13vw,53px)}}
 .hero{overflow:hidden}input,select,textarea{width:100%;min-width:0}form label{min-width:0}@media(max-width:650px){.order,form,.modal form{grid-template-columns:minmax(0,1fr)}.order>*{min-width:0}}
+.product-card{transition:transform .2s ease-out;transform-style:preserve-3d}.product-card:hover{filter:drop-shadow(0 16px 22px #4a332426)}

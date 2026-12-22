@@ -22,3 +22,10 @@ $('#search-open').onclick=()=>$('#searchbox').classList.add('open');$('#search-c
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>io.observe(x));renderProducts();renderCart();
 
 const t=new Date();$('#custom-order [name=date]').min=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const box=$('#products');let card=null;
+  const reset=()=>{if(card){card.style.transform='';card=null}};
+  box.addEventListener('pointermove',e=>{const c=e.target.closest('.product-card');if(c!==card)reset();if(!c)return;card=c;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
+  ['pointerleave','pointerup','pointercancel'].forEach(t=>box.addEventListener(t,reset));
+}
